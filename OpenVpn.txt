@@ -1,0 +1,17 @@
+Basic_Server: -->  AvEkssh$b2KTY^js21345Y*12489YjGyRasd$@aow*7W
+
+1) nano /usr/local/openvpn_as/etc/as.conf
+
+2) systemctl edit --full openvpnas
+
+3) systemctl restart openvpnas
+
+4) echo "" > /usr/local/openvpn_as/etc/db/log.db && echo "" > /var/log/openvpnas.log
+
+5) echo "" > /var/log/openvpnas.log
+
+********* To Check *********
+
+6) cat /usr/local/openvpn_as/etc/db/log.db
+
+7) cat /var/log/openvpnas.log

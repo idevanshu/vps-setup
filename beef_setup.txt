@@ -1,0 +1,21 @@
+1) sudo apt-get update -y; sudo apt-get upgrade -y
+
+2) sudo apt install ruby ruby-dev
+
+3) sudo apt install git
+
+4) git clone https://github.com/beefproject/beef
+
+5) cd beef
+
+6) sudo ./install 
+
+7) nano config.yaml
+#######################
+credentials:
+	user: "username"
+	passwd: "mypassword"
+#######################
+8) sudo ./beef
+
+9) visit:->  ip:3000/ui/panel

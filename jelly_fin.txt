@@ -1,0 +1,25 @@
+Source : https://geekrewind.com/how-to-install-jellyfin-on-ubuntu-linux/
+
+*****When mounting google drive 
+
+curl https://rclone.org/install.sh | sudo bash
+
+rclone config 
+
+apt install fuse 
+
+sudo mkdir /home/jellyfincloud
+
+sudo chmod 777 /home/jellyfincloud
+
+sudo nano /etc/fuse.conf
+
+user_allow_other 
+
+rclone mount --allow-other --allow-non-empty -v plexcloud: /home/jellyfincloud &
+
+ls /home/jellyfincloud
+
+export EDITOR=nano
+crontab -e
+@reboot sleep 30 && rclone mount --allow-other --allow-non-empty -v jellyfincloud: /home/jellyfincloud &

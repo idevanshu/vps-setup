@@ -1,0 +1,36 @@
+1) adduser jack
+
+2) usermod -aG sudo jack
+
+3) sudo apt update
+
+4) sudo apt install tasksel -y
+
+5) tasksel #  select ubuntu desktop by pressing "space" then press "tab" key and enter
+
+6) systemctl set-default graphical.target
+
+7) sudo apt install xrdp -y
+
+8) systemctl enable xrdp
+
+9) systemctl status xrdp # To check service of xrdp
+
+10) sudo snap install brave
+
+11) nano /etc/xrdp/xrdp.ini
+
+#################Paste it inside it################
+###CTRL + W########
+max_bpp = 128
+xserverbpp = 128
+crypt_level = low
+use_compression=yes
+
+12) sudo ufw allow OpenSSH
+
+13) sudo ufw allow 3389
+
+14) sudo ufw enable 
+
+15) sudo reboot

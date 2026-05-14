@@ -1,0 +1,43 @@
+Base : --> https://youtu.be/ifT6npY39Dw
+apt install update -y && apt install upgrade -y
+
+apt install docker.io -y
+
+apt install docker-compose -y
+
+cd /usr/local
+
+git clone https://github.com/searxng/searxng-docker.git
+
+ll 
+
+nano .env
+#####################
+SEARXNG_HOSTNAME=<YOUR_DOMAIN>
+LETSENCRYPT=<EMAIL>
+######################
+
+sed -i "s|ultrasecretkey|$(openssl rand -hex 32)|g" searxng/settings.yml
+
+sudo docker-compose up -d
+
+#To check running docker containers
+
+sudo docker ps
+
+cd searxng/
+
+nano settings.yml
+###########################
+use_default_settings: true
+server:
+  # base_url is defined in the SEARXNG_BASE_URL environment variable, see .en>  secret_key: "4d409e6acd84dbfc49ad21bc4b4e9d3182ab2d374d1f5e84f47919f209faec>  limiter: true  # can be disabled for a private instance
+  image_proxy: true
+  method: "GET"
+###########################
+
+#very important
+#To start
+sudo docker-compse up -d
+#To Stop 
+sudo docker-compse down

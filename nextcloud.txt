@@ -1,0 +1,80 @@
+source : https://websiteforstudents.com/how-to-install-nextcloud-on-ubuntu-linux-with-apache/
+1: sudo apt update
+sudo apt install apache2
+
+2:sudo systemctl stop apache2.service
+sudo systemctl start apache2.service
+sudo systemctl enable apache2.service
+
+3:sudo apt install mariadb-server
+sudo apt install mariadb-client
+
+4:sudo systemctl stop mariadb.service
+sudo systemctl start mariadb.service
+sudo systemctl enable mariadb.service
+
+5:sudo mysql_secure_installation
+
+6:sudo mysql -u root -p
+
+7:sudo apt-get install software-properties-common
+sudo add-apt-repository ppa:ondrej/php
+
+8:sudo apt install php7.4 libapache2-mod-php7.4 php7.4-imagick php7.4-common php7.4-mysql php7.4-gmp php7.4-imap php7.4-json php7.4-pgsql php7.4-ssh2 php7.4-sqlite3 php7.4-ldap php7.4-curl php7.4-intl php7.4-mbstring php7.4-xmlrpc php7.4-gd php7.4-xml php7.4-cli php7.4-zip
+
+9: sudo nano /etc/php/7.4/apache2/php.ini
+
+##############################################
+file_uploads = On
+allow_url_fopen = On
+short_open_tag = On
+memory_limit = 256M
+upload_max_filesize = 100M
+max_execution_time = 360
+date.timezone = Asia/Kolkata
+
+##############################################
+
+10:sudo mysql -u root -p
+
+11:CREATE DATABASE nextcloud;
+
+12:CREATE USER 'nextclouduser'@'localhost' IDENTIFIED BY 'new_password_here';
+
+13:GRANT ALL ON nextcloud.* TO 'nextclouduser'@'localhost' WITH GRANT OPTION;
+
+14:FLUSH PRIVILEGES;
+
+15: EXIT;
+
+16:wget https://download.nextcloud.com/server/releases/nextcloud-22.2.0.zip -P /tmp
+sudo unzip /tmp/nextcloud-22.2.0.zip -d /var/www
+
+17:sudo chown -R www-data:www-data /var/www/nextcloud/
+sudo chmod -R 755 /var/www/nextcloud/
+
+18:sudo nano /etc/apache2/sites-available/nextcloud.conf
+#################################################
+Alias /nextcloud "/var/www/nextcloud/"
+
+<Directory /var/www/nextcloud/>
+  Options +FollowSymlinks
+  AllowOverride All
+
+ <IfModule mod_dav.c>
+  Dav off
+ </IfModule>
+
+ SetEnv HOME /var/www/nextcloud
+ SetEnv HTTP_HOME /var/www/nextcloud
+
+</Directory>
+#################################################
+19: sudo a2ensite nextcloud.conf
+sudo a2enmod rewrite
+sudo a2enmod headers
+sudo a2enmod env
+sudo a2enmod dir
+sudo a2enmod mime
+
+20:sudo systemctl reload apache2

@@ -1,0 +1,48 @@
+1) sudo dd if=/dev/zero bs=1M count=1024 of=/mnt/1GiB.swap
+
+2) sudo chmod 600 /mnt/1GiB.swap
+
+3) sudo mkswap /mnt/1GiB.swap
+
+4) sudo swapon /mnt/1GiB.swap
+
+#To check every thing
+5) cat /proc/swaps
+
+6) echo '/mnt/1GiB.swap swap swap defaults 0 0' | sudo tee -a /etc/fstab
+
+7) wget https://kasm-static-content.s3.amazonaws.com/kasm_release_1.10.0.238225.tar.gz
+
+8) tar -xf kasm_release_1.10.0.238225.tar.gz
+
+9) sudo bash kasm_release/install.sh
+
+
+Installation Complete
+
+
+Kasm UI Login Credentials
+
+------------------------------------
+  username: admin@kasm.local
+  password: 8jno8sQ7ZBney
+------------------------------------
+  username: user@kasm.local
+  password: 1G2aF3P7wKxU1
+------------------------------------
+
+Kasm Database Credentials
+------------------------------------
+  username: kasmapp
+  password: X1M4lZrAQDg7AzpZjeZz
+------------------------------------
+
+Kasm Redis Credentials
+------------------------------------
+  password: 933Y2rjNUaZjKLK8QV3e
+------------------------------------
+
+Kasm Manager Token
+------------------------------------
+  password: FqL4ZaDf8Il6VCfpUoqG
+------------------------------------

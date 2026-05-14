@@ -1,0 +1,45 @@
+0) sudo apt update && apt upgrade -y
+
+1) sudo apt install ubuntu-mate-desktop
+
+2) apt install tightvncserver
+
+3) adduser jay 
+
+4) usermod -aG sudo jay
+
+5) #Reboot the Linode ." Reboot "
+
+#Login using new user jay " ssh jay@ip_address "
+
+6)  vncserver :1
+
+7) vncserver -kill :1 # To kill
+
+8) ls -la && cd ./vnc
+
+9) ls -l 
+
+10) sudo apt-get install autocutsel
+
+11) mv xstartup xstartup.bak
+
+12) nano xstartup
+
+*** Inside xstartup ***
+
+#!/bin/bash
+xrdb $HOME/.Xresources
+# -solid grey gaves us a real mouse pointer instead of the default X
+xsetroot -solid grey -cursor_name left_ptr
+# Allow copy & paste when ClientCutText is set to true on the client side
+autocutsel -fork
+
+exec /usr/bin/mate-session &
+
+13) chmod +x xstartup
+
+#setup ssh tunnel
+14) ssh -L 5901:127.0.0.1:5901 jay@Ip_address
+
+15) vncserver :1 #start vnc server
